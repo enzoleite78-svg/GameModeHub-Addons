@@ -10,7 +10,7 @@
                        "icone":  "🚀",
                        "oficial":  true,
                        "arquivo":  "addons/gmh.atalhos.gmhaddon",
-                       "sha256":  "208c5e5565450af80d7f345c7633e1bc66e3e767176336b913191443d7266ad5",
+                       "sha256":  "8fd05f807d68d1ef1c8edd5328aef584f4802ef3ab05e70f6230314c70145b4b",
                        "appOriginal":  ""
                    },
                    {
@@ -22,7 +22,7 @@
                        "icone":  "🎨",
                        "oficial":  true,
                        "arquivo":  "addons/gmh.customizacao.gmhaddon",
-                       "sha256":  "aa08cb58f6b5c1aeb86826cd5379268c6558eeb391f2027dc01b508065c63a42",
+                       "sha256":  "36feecca98699048ccaede9d56d16c0122f6ce9e24b3bb0c00c0a221b046bc60",
                        "appOriginal":  ""
                    },
                    {
@@ -34,8 +34,56 @@
                        "icone":  "⌨",
                        "oficial":  true,
                        "arquivo":  "addons/gmh.monkeytype.gmhaddon",
-                       "sha256":  "24b27dfe6a4b4a7c24b8df7afde849d879e422a8ca4a6a42be6abc717f0b6381",
+                       "sha256":  "38cbc49c4512e6c12d6fb5f428239c915f17551b9908a1c222a9081a71836bf3",
                        "appOriginal":  "Monkeytype"
+                   },
+                   {
+                       "id":  "gmh.emusync",
+                       "nome":  "EmuSync",
+                       "versao":  "1.0",
+                       "autor":  "e_Almeida25",
+                       "descricao":  "Sincroniza os saves dos seus jogos na nuvem (Google Drive, Dropbox ou OneDrive). O EmuSync inteiro roda dentro do GameModeHub: não precisa instalar nenhum outro programa.",
+                       "icone":  "☁",
+                       "oficial":  true,
+                       "arquivo":  "addons/gmh.emusync.gmhaddon",
+                       "sha256":  "59ad69f7c980eb7ca92910aee326083c72ab44b1ef8dc4f2efd1e61d938a1cf6",
+                       "appOriginal":  "EmuSync"
+                   },
+                   {
+                       "id":  "gmh.limpeza",
+                       "nome":  "Limpeza",
+                       "versao":  "1.0",
+                       "autor":  "e_Almeida25",
+                       "descricao":  "Limpa arquivos temporários e caches do Windows, navegadores e programas, usando o BleachBit (código aberto) por dentro do GameModeHub. Analisa antes de apagar.",
+                       "icone":  "🧹",
+                       "oficial":  true,
+                       "arquivo":  "addons/gmh.limpeza.gmhaddon",
+                       "sha256":  "737ebe4195291442f151763dff14100d70d03c5873fbeec9b6eb7f382713c113",
+                       "appOriginal":  "BleachBit"
+                   },
+                   {
+                       "id":  "gmh.temas",
+                       "nome":  "Temas+",
+                       "versao":  "1.0",
+                       "autor":  "e_Almeida25",
+                       "descricao":  "A central de temas do GameModeHub: uma loja com temas completos (cores, estilo de vidro e papel de parede) feitos por e_Almeida25 e pela comunidade. Fica dentro da tela Aparência.",
+                       "icone":  "💠",
+                       "oficial":  true,
+                       "arquivo":  "addons/gmh.temas.gmhaddon",
+                       "sha256":  "b45bd77dd8cd2db5a4f08217f970aa24d1de0da68ea2a515211a87b93a3970e4",
+                       "appOriginal":  ""
+                   },
+                   {
+                       "id":  "gmh.termo",
+                       "nome":  "Termo",
+                       "versao":  "1.0",
+                       "autor":  "e_Almeida25",
+                       "descricao":  "O jogo de adivinhar a palavra do dia (Termo) numa aba do GameModeHub. Ótimo para uma partida rápida entre um jogo e outro. Precisa de internet.",
+                       "icone":  "🔤",
+                       "oficial":  true,
+                       "arquivo":  "addons/gmh.termo.gmhaddon",
+                       "sha256":  "85f0af94a1955bd64ed3837c7a1a92ef23d37d044e2eacb4fb9cb18487491fdf",
+                       "appOriginal":  "Termo"
                    }
                ]
 }

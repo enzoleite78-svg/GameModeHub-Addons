@@ -1,0 +1,4 @@
+# os arquivos assinados NÃO podem ter os fins de linha alterados pelo Git (a assinatura quebraria)
+catalogo.json -text
+*.sig -text
+*.gmhaddon binary

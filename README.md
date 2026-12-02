@@ -18,20 +18,33 @@ addons/*.gmhaddon    ← os arquivos que o app baixa
 fontes/<id>/         ← o "código" de cada addon (o manifest.json), para editar depois
 ```
 
-## Publicar uma versão nova de um addon
+## Como os addons oficiais chegam ao app (assinatura digital)
+
+Os addons ✔ Oficiais **não vêm dentro do programa**: o GameModeHub baixa daqui, na tela **🛒 Addons**.
+
+Para ninguém conseguir trocar um arquivo daqui por um malicioso (nem com acesso ao repositório), cada arquivo oficial é **assinado digitalmente** pelo criador:
+
+- `catalogo.json` + `catalogo.json.sig` — a lista, e a assinatura dela;
+- `addons/<id>.gmhaddon` + `addons/<id>.gmhaddon.sig` — o addon, e a assinatura dele.
+
+O app tem embutida só a **chave pública** (ECDSA P-256 + SHA-256). A **chave privada** que gera as assinaturas fica apenas no computador do criador e **nunca** vai para o GitHub. Sem assinatura válida, o app não mostra o selo ✔ Oficial e **recusa** instalar o addon como oficial (que é o único tipo que pode trazer programas, como o EmuSync).
+
+> Por que assinar e não "criptografar"? Esconder o conteúdo não protege nada num programa público (a chave de abrir teria de estar dentro do app, e qualquer pessoa a acharia). A assinatura prova **quem criou** o arquivo e que **ninguém mexeu** nele, e isso não dá para falsificar sem a chave privada.
+
+## Publicar uma versão nova de um addon (só o criador)
 
 1. Edite `fontes/<id>/manifest.json` e aumente o `"versao"` (ex.: 1.0 → 1.1).
-2. Gere o `.gmhaddon`: selecione **o conteúdo** da pasta `fontes/<id>` → botão direito → **Compactar para arquivo ZIP** → renomeie para `<id>.gmhaddon` e coloque em `addons/`.
-3. Pegue o SHA-256 do arquivo (PowerShell): `Get-FileHash addons\<id>.gmhaddon` e copie o valor.
-4. No `catalogo.json`, atualize `versao` e `sha256` desse addon.
-5. Envie os arquivos. Quem tem o addon vê o botão **↑ Atualizar**.
+2. Gere o `.gmhaddon`, o SHA-256 e a assinatura com a ferramenta `AssinarAddon` (no repositório principal, pasta `publicacao/ferramentas`):
+   `AssinarAddon empacotar fontes/<id> addons/<id>.gmhaddon` → `AssinarAddon assinar addons/<id>.gmhaddon <chave-privada.pem>` → `AssinarAddon sha256 addons/<id>.gmhaddon`
+3. Atualize `versao` e `sha256` desse addon no `catalogo.json` e **assine o catálogo de novo** (`AssinarAddon assinar catalogo.json <chave-privada.pem>`).
+4. Envie os arquivos (inclusive os `.sig`). Quem tem o addon vê o botão **↑ Atualizar**.
 
-> Sem o `sha256` certo o app **recusa** o download (é a proteção contra arquivo trocado ou corrompido).
+> O arquivo `.gitattributes` impede o Git de mudar os fins de linha de `catalogo.json` e dos `.sig`: qualquer byte diferente invalida a assinatura. Não remova.
+> Sem o `sha256` certo o app também **recusa** o download.
 
 ## Selo ✔ Oficial
 
-Só aparece para itens com `"oficial": true` **neste** catálogo. Como só você mexe neste repositório, só você decide o que é oficial. Addons de outras pessoas entram com `"oficial": false` (seção "Da comunidade"). Mais tarde o **GameModeHub Studio** terá o botão **Postar**, que manda o addon para cá como um pedido (*pull request*) — você aprova ou recusa.
-
+Só aparece para itens com `"oficial": true` no catálogo **e** com o catálogo assinado pelo criador. Addons de outras pessoas entram com `"oficial": false` (seção "Da comunidade") e não podem trazer programas. Mais tarde o **GameModeHub Studio** terá o botão **Postar**, que manda o addon para cá como um pedido (*pull request*) — o criador aprova ou recusa.
 ## Formato do addon (`manifest.json`)
 
 ```jsonc
