@@ -84,6 +84,18 @@
                        "arquivo":  "addons/gmh.termo.gmhaddon",
                        "sha256":  "85f0af94a1955bd64ed3837c7a1a92ef23d37d044e2eacb4fb9cb18487491fdf",
                        "appOriginal":  "Termo"
+                   },
+                   {
+                       "id":  "gmh.cemupad",
+                       "nome":  "GamePad do Cemu",
+                       "versao":  "1.0",
+                       "autor":  "e_Almeida25",
+                       "descricao":  "Abriu um jogo no Cemu? O jogo pausa e aparece uma tela para escolher: Pro Controller ou GamePad. No GamePad, a segunda tela vai para o monitor que o Moonlight leva ao seu Switch, já em tela cheia. Precisa do GameModeHub 3.4.33 ou mais novo.",
+                       "icone":  "🎮",
+                       "oficial":  true,
+                       "arquivo":  "addons/gmh.cemupad.gmhaddon",
+                       "sha256":  "2ca50d43fefd6331c8ef17692e1c2b92381baf98bb5277cac3cde06a478f49f6",
+                       "appOriginal":  ""
                    }
                ]
 }
